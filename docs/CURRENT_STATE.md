@@ -1,6 +1,9 @@
 # CURRENT_STATE — BOOK OS Prototype 001
 
-最終更新: 2026-08-01 / 状態: **Prototype 001 実装完了・ローカル動作確認済み**
+最終更新: 2026-08-01 / 状態: **Prototype 001 実装完了・GitHub公開済み**
+
+- 公開URL: https://akirameikyou.github.io/book-os/
+- リポジトリ: https://github.com/akirameikyou/book-os （public / UIのみ）
 
 ## 実装済み
 - CAPTURE: 大きな入力欄＋［保存］（`Ctrl`/`Cmd`+`Enter`可）。任意項目は未入力可・自動生成。
@@ -28,7 +31,7 @@
 | 11 | 保存失敗時にエラー表示 | ✅ トースト＋フォーム内 |
 | 12 | 削除前確認 | ✅ Trash＋完全削除の二段 |
 | 13 | スマホで最低限使える | ✅ レスポンシブCSS |
-| 14 | GitHub Pagesで動く | ⏳ push後に要確認（ES Modulesはhttpで動作） |
+| 14 | GitHub Pagesで動く | ✅ 全アセット200配信（root→app/リダイレクト、JS/CSS到達確認） |
 | 15 | コンソールエラーなし | ✅ 0件 |
 
 ## 既知の制限
