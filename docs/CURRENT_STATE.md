@@ -40,6 +40,13 @@
 - YAML front-matter は安全のためハイフン等を含む値を引用符付きで出力（有効なYAML）。
 - ZIPは無圧縮（store方式）。サイズはそのまま。
 
+## 網羅レビュー（2026-08-02）
+コード再監査＋ライブ境界テストを実施。動作バグは無し。信頼性の設計上の穴として
+**IndexedDB非永続（persisted:false）** と **下書き自動退避の不在** を実測で確認。
+詳細と優先度つきバックログ → [REVIEW_20260802.md](REVIEW_20260802.md)。
+実装は保留（掟：必要が確認されるまで足さない）。即応推奨は P0-1(storage.persist要求) /
+P0-2(下書き自動退避) / #4(保存フィードバック)。
+
 ## 次の推奨作業（Prototype 002+）
 - Claude Code が `records/inbox/*.md` を読み、`## AI Observation` にタグ/要約/決定事項/未解決事項等を生成。
 - 状態 OBSERVED/SELECTED/PUBLISHED のUI化。
