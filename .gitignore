@@ -1,0 +1,24 @@
+# ── BOOK OS — keep private records out of the public repo ──────────────
+# The app stores records in the browser (IndexedDB). These folders are ONLY
+# scaffolding for exports. Do NOT commit real records,日報, or backups.
+# Everything written into them is ignored except the .gitkeep placeholder.
+
+records/**
+!records/
+!records/*/
+!records/**/.gitkeep
+
+exports/**
+!exports/
+!exports/*/
+!exports/**/.gitkeep
+
+# Extra safety: never commit exported artefacts wherever they land.
+*.backup.json
+book-os-backup-*.json
+book-os-records-*.json
+book-os-markdown-*.zip
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

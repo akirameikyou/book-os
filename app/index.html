@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BOOK OS</title>
+  <meta name="description" content="AI参照可能・日報保存サイト — Capture now, organize later." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" data-nav="capture" role="button" tabindex="0">BOOK&nbsp;OS</div>
+    <nav class="nav">
+      <button class="nav-btn is-active" data-nav="capture">記録</button>
+      <button class="nav-btn" data-nav="archive">一覧・検索</button>
+    </nav>
+    <div class="brand-note">Capture now, organize later.</div>
+  </header>
+
+  <main>
+    <!-- ============ CAPTURE ============ -->
+    <section id="view-capture" class="view is-active">
+      <p class="capture-lede">今日の記録をここへ。</p>
+      <textarea
+        id="capture-text"
+        class="capture-text"
+        placeholder="ChatGPTやClaudeの対話、作業日報、引継ぎ書、研究記録、思考メモ … 原文をそのまま貼り付けて保存するだけ。"
+        spellcheck="false"
+      ></textarea>
+
+      <details class="optional">
+        <summary>任意項目（未入力でも保存できます）</summary>
+        <div class="optional-grid">
+          <label>タイトル
+            <input id="f-title" type="text" placeholder="未入力なら自動生成" />
+          </label>
+          <label>プロジェクト
+            <input id="f-project" type="text" placeholder="未入力なら自動推定" />
+          </label>
+          <label>記録日
+            <input id="f-date" type="date" />
+          </label>
+          <label>記録種別
+            <input id="f-type" type="text" placeholder="未入力なら自動推定" list="type-list" />
+            <datalist id="type-list"></datalist>
+          </label>
+        </div>
+      </details>
+
+      <div class="capture-actions">
+        <button id="btn-save" class="btn btn-primary">保存</button>
+        <span id="save-status" class="save-status" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="recent">
+        <div class="recent-head">
+          <span>最近の記録</span>
+          <button class="link" data-nav="archive">すべて見る →</button>
+        </div>
+        <ul id="recent-list" class="record-list"></ul>
+      </div>
+    </section>
+
+    <!-- ============ ARCHIVE ============ -->
+    <section id="view-archive" class="view">
+      <div class="search-row">
+        <input id="search-input" class="search-input" type="search"
+               placeholder="原文・タイトル・プロジェクトを検索…" />
+        <span id="archive-count" class="archive-count"></span>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn" id="btn-export-all-json">全件JSON</button>
+        <button class="btn" id="btn-export-all-md">全件Markdown(zip)</button>
+        <button class="btn" id="btn-backup">バックアップ</button>
+        <button class="btn" id="btn-restore">復元</button>
+        <input id="restore-file" type="file" accept=".json,application/json" hidden />
+        <label class="trash-toggle">
+          <input type="checkbox" id="show-trash" /> Trashを表示
+        </label>
+      </div>
+
+      <ul id="archive-list" class="record-list"></ul>
+    </section>
+
+    <!-- ============ DETAIL ============ -->
+    <section id="view-detail" class="view">
+      <button class="link back" data-nav="archive">← 一覧へ戻る</button>
+      <div id="detail-body"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
