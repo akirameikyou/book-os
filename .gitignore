@@ -22,3 +22,7 @@ book-os-markdown-*.zip
 # OS / editor noise
 .DS_Store
 Thumbs.db
+
+# 公開の入口：手元の点検の一覧と、下書きの確認用（Git に入れない）
+projects/forbidden.local.txt
+projects/preview/
